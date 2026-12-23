@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChipArena</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100b18;color:white;
+ font-family:Arial,sans-serif;
+}
+.container{max-width:480px;margin:auto;padding:18px}
+header{text-align:center;padding:22px}
+.crown{font-size:45px;color:#e8bd58}
+.logo{font-size:32px;color:#e8bd58;font-weight:bold}
+.subtitle{color:#b9a9d2;font-size:13px}
+.card{
+ background:#21182f;border:1px solid #634580;
+ border-radius:17px;padding:18px;margin:15px 0;
+}
+h2,h3{color:#e8bd58}
+button{
+ width:100%;padding:14px;border:0;
+ border-radius:11px;margin:7px 0;
+ font-size:15px;font-weight:bold;
+}
+.gold{background:#e8bd58;color:#21152b}
+.google{background:white;color:#222}
+.purple{background:#39264f;color:white;border:1px solid #78539d}
+input{
+ width:100%;padding:14px;border-radius:10px;
+ background:#130f1c;border:1px solid #76539a;
+ color:white;margin:8px 0;font-size:15px;
+}
+.hidden{display:none!important}
+.balance{
+ background:#30213e;border:1px solid #d9b052;
+ border-radius:15px;padding:20px;text-align:center;
+}
+.balance strong{font-size:32px;color:#f1c45d}
+.games{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.game{
+ background:#30213e;border:1px solid #73538d;
+ padding:23px 8px;text-align:center;border-radius:15px;
+ font-weight:bold;font-size:16px;
+}
+.game span{display:block;font-size:32px;margin-bottom:10px}
+.profile-avatar{
+ width:75px;height:75px;border-radius:50%;
+ background:#39264f;border:2px solid #e8bd58;
+ display:flex;align-items:center;justify-content:center;
+ font-size:35px;margin:auto;
+}
+.profile-name{text-align:center;color:#e8bd58;font-size:22px}
+.menu{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#1c1428;border-top:1px solid #634580;
+ display:flex;justify-content:space-around;
+ padding:12px 3px;
+}
+.menu button{
+ background:transparent;color:white;
+ font-size:12px;margin:0;padding:8px 3px;
+}
+.content{padding-bottom:85px}
+.small{text-align:center;color:#b9a9d2;font-size:11px}
+</style>
+</head>
+<body>
+<div class="container content">
+
+<header>
+ <div class="crown">♛</div>
+ <div class="logo">ChipArena</div>
+ <div class="subtitle">Eğlencenin Yeni Adresi</div>
+</header>
+
+<!-- GİRİŞ -->
+<section id="login" class="card">
+ <h2 style="text-align:center">ChipArena'ya Hoş Geldin</h2>
+ <button class="google" onclick="googleLogin()">G Google ile Giriş Yap</button>
+ <p class="small">veya telefon numaranla devam et</p>
+ <input id="phone" type="tel" placeholder="Telefon numaran (+90...)">
+ <button class="gold" onclick="phoneLogin()">Telefon ile Devam Et</button>
+ <p class="small">Google ve SMS giriş bağlantıları henüz kuruluyor.</p>
+</section>
+
+<!-- ANA SAYFA -->
+<section id="home" class="hidden">
+ <div class="card">
+  <h2>Hoş Geldin!</h2>
+  <p>ChipArena oyun dünyasına hoş geldin.</p>
+ </div>
+
+ <div class="balance">
+  <p>TEST BAKİYESİ</p>
+  <strong>500 ₺</strong>
+  <p class="small">Gerçek para değildir.</p>
+ </div>
+
+ <h2>Oyunlar</h2>
+ <div class="games">
+  <div class="game"><span>🎰</span>Golden Spin</div>
+  <div class="game"><span>🎟️</span>Kazı Kazan</div>
+  <div class="game"><span>🃏</span>101 Okey</div>
+  <div class="game"><span>🎁</span>Ödüller</div>
+ </div>
+</section>
+
+<!-- PROFİL -->
+<section id="profile" class="hidden">
+ <div class="card">
+  <div class="profile-avatar">👤</div>
+  <h2 class="profile-name" id="profileName">Oyuncu</h2>
+  <div class="balance">
+   <p>TEST BAKİYESİ</p>
+   <strong>500 ₺</strong>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>Hesap Bilgileri</h3>
+  <p>👤 Kullanıcı adı: <b id="username">Oyuncu</b></p>
+  <p>📱 Telefon: Henüz bağlanmadı</p>
+  <p>📅 Üyelik: <span id="date"></span></p>
+  <button class="purple" onclick="changeName()">Kullanıcı Adını Değiştir</button>
+  <button class="purple" onclick="alert('Oyun geçmişi hazırlanıyor.')">Oyun Geçmişim</button>
+  <button class="purple" onclick="alert('Bakiye geçmişi hazırlanıyor.')">Bakiye Geçmişim</button>
+  <button class="gold" onclick="logout()">Çıkış Yap</button>
+ </div>
+</section>
+
+<!-- ÖDÜLLER -->
+<section id="rewards" class="hidden">
+ <div class="card">
+  <h2>Ödüller</h2>
+  <p>ChipArena ödül bölümü hazırlanıyor.</p>
+ </div>
+</section>
+
+</div>
+
+<!-- ALT MENÜ -->
+<nav class="menu hidden" id="bottomMenu">
+ <button onclick="showPage('home')">🏠<br>Ana Sayfa</button>
+ <button onclick="showPage('rewards')">🎁<br>Ödüller</button>
+ <button onclick="showPage('profile')">👤<br>Profilim</button>
+</nav>
+
+<script>
+function showPage(page){
+ ['home','profile','rewards'].forEach(id=>{
+  document.getElementById(id).classList.add('hidden');
+ });
+ document.getElementById(page).classList.remove('hidden');
+}
+
+function enterHome(){
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('bottomMenu').classList.remove('hidden');
+ showPage('home');
+}
+
+function googleLogin(){
+ alert('Google girişi için Firebase bağlantısı henüz tamamlanmadı.');
+}
+
+function phoneLogin(){
+ let phone=document.getElementById('phone').value.trim();
+ if(!phone){
+  alert('Lütfen telefon numaranı gir.');
+  return;
+ }
+ alert('SMS doğrulaması henüz Firebase bağlantısı bekliyor.');
+}
+
+function changeName(){
+ let name=prompt('Yeni kullanıcı adını yaz:');
+ if(name && name.trim().length>=3){
+  document.getElementById('profileName').innerText=name.trim();
+  document.getElementById('username').innerText=name.trim();
+ }
+}
+
+function logout(){
+ document.getElementById('bottomMenu').classList.add('hidden');
+ document.getElementById('login').classList.remove('hidden');
+ ['home','profile','rewards'].forEach(id=>{
+  document.getElementById(id).classList.add('hidden');
+ });
+}
+
+document.getElementById('date').innerText=
+ new Date().toLocaleDateString('tr-TR');
+</script>
+</body>
+</html>
