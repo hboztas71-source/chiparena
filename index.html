@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -6,195 +7,281 @@
 <title>ChipArena</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#100b18;color:white;
- font-family:Arial,sans-serif;
-}
-.container{max-width:480px;margin:auto;padding:18px}
+body{margin:0;background:#100b18;color:white;font-family:Arial,sans-serif}
+.container{max-width:480px;margin:auto;padding:18px 18px 100px}
 header{text-align:center;padding:22px}
 .crown{font-size:45px;color:#e8bd58}
 .logo{font-size:32px;color:#e8bd58;font-weight:bold}
 .subtitle{color:#b9a9d2;font-size:13px}
-.card{
- background:#21182f;border:1px solid #634580;
- border-radius:17px;padding:18px;margin:15px 0;
-}
+.card{background:#21182f;border:1px solid #634580;border-radius:17px;padding:18px;margin:15px 0}
 h2,h3{color:#e8bd58}
-button{
- width:100%;padding:14px;border:0;
- border-radius:11px;margin:7px 0;
- font-size:15px;font-weight:bold;
-}
+button{width:100%;padding:14px;border:0;border-radius:11px;margin:7px 0;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
 .gold{background:#e8bd58;color:#21152b}
 .google{background:white;color:#222}
 .purple{background:#39264f;color:white;border:1px solid #78539d}
-input{
- width:100%;padding:14px;border-radius:10px;
- background:#130f1c;border:1px solid #76539a;
- color:white;margin:8px 0;font-size:15px;
-}
+input{width:100%;padding:14px;border-radius:10px;background:#130f1c;border:1px solid #76539a;color:white;margin:8px 0;font-size:15px}
 .hidden{display:none!important}
-.balance{
- background:#30213e;border:1px solid #d9b052;
- border-radius:15px;padding:20px;text-align:center;
-}
+.balance{background:#30213e;border:1px solid #d9b052;border-radius:15px;padding:20px;text-align:center}
 .balance strong{font-size:32px;color:#f1c45d}
-.games{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
-}
-.game{
- background:#30213e;border:1px solid #73538d;
- padding:23px 8px;text-align:center;border-radius:15px;
- font-weight:bold;font-size:16px;
-}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game{background:#30213e;border:1px solid #73538d;padding:23px 8px;text-align:center;border-radius:15px;font-weight:bold}
 .game span{display:block;font-size:32px;margin-bottom:10px}
-.profile-avatar{
- width:75px;height:75px;border-radius:50%;
- background:#39264f;border:2px solid #e8bd58;
- display:flex;align-items:center;justify-content:center;
- font-size:35px;margin:auto;
-}
+.profile-avatar{width:75px;height:75px;border-radius:50%;background:#39264f;border:2px solid #e8bd58;display:flex;align-items:center;justify-content:center;font-size:35px;margin:auto}
 .profile-name{text-align:center;color:#e8bd58;font-size:22px}
-.menu{
- position:fixed;bottom:0;left:0;right:0;
- background:#1c1428;border-top:1px solid #634580;
- display:flex;justify-content:space-around;
- padding:12px 3px;
-}
-.menu button{
- background:transparent;color:white;
- font-size:12px;margin:0;padding:8px 3px;
-}
-.content{padding-bottom:85px}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#1c1428;border-top:1px solid #634580;display:flex;justify-content:space-around;padding:12px 3px}
+.menu button{background:transparent;color:white;font-size:12px;margin:0;padding:8px 3px}
 .small{text-align:center;color:#b9a9d2;font-size:11px}
+#recaptcha-container{margin:12px 0;min-height:1px}
+#loginMessage{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<div class="container content">
-
+<div class="container">
 <header>
- <div class="crown">♛</div>
- <div class="logo">ChipArena</div>
- <div class="subtitle">Eğlencenin Yeni Adresi</div>
+<div class="crown">♛</div>
+<div class="logo">ChipArena</div>
+<div class="subtitle">Eğlencenin Yeni Adresi</div>
 </header>
 
-<!-- GİRİŞ -->
 <section id="login" class="card">
- <h2 style="text-align:center">ChipArena'ya Hoş Geldin</h2>
- <button class="google" onclick="googleLogin()">G Google ile Giriş Yap</button>
- <p class="small">veya telefon numaranla devam et</p>
- <input id="phone" type="tel" placeholder="Telefon numaran (+90...)">
- <button class="gold" onclick="phoneLogin()">Telefon ile Devam Et</button>
- <p class="small">Google ve SMS giriş bağlantıları henüz kuruluyor.</p>
+<h2 style="text-align:center">ChipArena'ya Hoş Geldin</h2>
+<button id="googleButton" class="google" onclick="googleGiris()">G Google ile Giriş Yap</button>
+<p class="small">veya telefon numaranla devam et</p>
+<input id="phone" type="tel" placeholder="+90 5XX XXX XX XX">
+<div id="recaptcha-container"></div>
+<button id="smsButton" class="gold" onclick="smsGonder()">SMS Kodu Gönder</button>
+<div id="smsArea" class="hidden">
+<input id="smsCode" type="text" inputmode="numeric" placeholder="SMS doğrulama kodu">
+<button id="verifyButton" class="purple" onclick="smsDogrula()">Kodu Doğrula ve Giriş Yap</button>
+</div>
+<p class="small" id="loginMessage">Google veya telefon numarasıyla giriş yap.</p>
 </section>
 
-<!-- ANA SAYFA -->
 <section id="home" class="hidden">
- <div class="card">
-  <h2>Hoş Geldin!</h2>
-  <p>ChipArena oyun dünyasına hoş geldin.</p>
- </div>
-
- <div class="balance">
-  <p>TEST BAKİYESİ</p>
-  <strong>500 ₺</strong>
-  <p class="small">Gerçek para değildir.</p>
- </div>
-
- <h2>Oyunlar</h2>
- <div class="games">
-  <div class="game"><span>🎰</span>Golden Spin</div>
-  <div class="game"><span>🎟️</span>Kazı Kazan</div>
-  <div class="game"><span>🃏</span>101 Okey</div>
-  <div class="game"><span>🎁</span>Ödüller</div>
- </div>
+<div class="card">
+<h2 id="welcome">Hoş Geldin!</h2>
+<p>ChipArena oyun dünyasına hoş geldin.</p>
+</div>
+<div class="balance">
+<p>TEST BAKİYESİ</p>
+<strong>500 ₺</strong>
+<p class="small">Gerçek para değildir.</p>
+</div>
+<h2>Oyunlar</h2>
+<div class="games">
+<div class="game"><span>🎰</span>Golden Spin</div>
+<div class="game"><span>🎟️</span>Kazı Kazan</div>
+<div class="game"><span>🃏</span>101 Okey</div>
+<div class="game" onclick="showPage('rewards')"><span>🎁</span>Ödüller</div>
+</div>
 </section>
 
-<!-- PROFİL -->
 <section id="profile" class="hidden">
- <div class="card">
-  <div class="profile-avatar">👤</div>
-  <h2 class="profile-name" id="profileName">Oyuncu</h2>
-  <div class="balance">
-   <p>TEST BAKİYESİ</p>
-   <strong>500 ₺</strong>
-  </div>
- </div>
-
- <div class="card">
-  <h3>Hesap Bilgileri</h3>
-  <p>👤 Kullanıcı adı: <b id="username">Oyuncu</b></p>
-  <p>📱 Telefon: Henüz bağlanmadı</p>
-  <p>📅 Üyelik: <span id="date"></span></p>
-  <button class="purple" onclick="changeName()">Kullanıcı Adını Değiştir</button>
-  <button class="purple" onclick="alert('Oyun geçmişi hazırlanıyor.')">Oyun Geçmişim</button>
-  <button class="purple" onclick="alert('Bakiye geçmişi hazırlanıyor.')">Bakiye Geçmişim</button>
-  <button class="gold" onclick="logout()">Çıkış Yap</button>
- </div>
+<div class="card">
+<div class="profile-avatar">👤</div>
+<h2 class="profile-name" id="profileName">Oyuncu</h2>
+<div class="balance">
+<p>TEST BAKİYESİ</p>
+<strong>500 ₺</strong>
+</div>
+</div>
+<div class="card">
+<h3>Hesap Bilgileri</h3>
+<p>👤 Kullanıcı: <b id="username">Oyuncu</b></p>
+<p>📧 E-posta: <span id="userEmail">-</span></p>
+<p>📱 Telefon: <span id="userPhone">-</span></p>
+<p>📅 Üyelik: <span id="date">-</span></p>
+<button class="gold" onclick="logout()">Çıkış Yap</button>
+</div>
 </section>
 
-<!-- ÖDÜLLER -->
 <section id="rewards" class="hidden">
- <div class="card">
-  <h2>Ödüller</h2>
-  <p>ChipArena ödül bölümü hazırlanıyor.</p>
- </div>
+<div class="card">
+<h2>Ödüller</h2>
+<p>ChipArena ödül bölümü hazırlanıyor.</p>
+</div>
 </section>
-
 </div>
 
-<!-- ALT MENÜ -->
 <nav class="menu hidden" id="bottomMenu">
- <button onclick="showPage('home')">🏠<br>Ana Sayfa</button>
- <button onclick="showPage('rewards')">🎁<br>Ödüller</button>
- <button onclick="showPage('profile')">👤<br>Profilim</button>
+<button onclick="showPage('home')">🏠<br>Ana Sayfa</button>
+<button onclick="showPage('rewards')">🎁<br>Ödüller</button>
+<button onclick="showPage('profile')">👤<br>Profilim</button>
 </nav>
 
-<script>
-function showPage(page){
- ['home','profile','rewards'].forEach(id=>{
-  document.getElementById(id).classList.add('hidden');
- });
- document.getElementById(page).classList.remove('hidden');
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+getAuth,
+GoogleAuthProvider,
+signInWithPopup,
+signOut,
+onAuthStateChanged,
+RecaptchaVerifier,
+signInWithPhoneNumber
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyCLDIZxMdnZhfNshVYSGgK788qDCVlNrSI",
+authDomain:"chiparena-d102d.firebaseapp.com",
+projectId:"chiparena-d102d",
+storageBucket:"chiparena-d102d.firebasestorage.app",
+messagingSenderId:"893442023513",
+appId:"1:893442023513:web:1c89c0b59490c83a6c9148",
+measurementId:"G-RRYDWJHQFG"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const provider=new GoogleAuthProvider();
+
+let confirmationResult=null;
+let recaptchaVerifier=null;
+
+const el=id=>document.getElementById(id);
+
+function mesaj(text){
+el("loginMessage").textContent=text;
 }
 
-function enterHome(){
- document.getElementById('login').classList.add('hidden');
- document.getElementById('bottomMenu').classList.remove('hidden');
- showPage('home');
+function hataAcikla(code){
+const errors={
+"auth/unauthorized-domain":"Site Firebase yetkili alan adlarında bulunmuyor.",
+"auth/operation-not-allowed":"Firebase giriş ayarlarında bu yöntem etkin değil.",
+"auth/popup-blocked":"Tarayıcı açılır pencereyi engelledi.",
+"auth/popup-closed-by-user":"Google giriş penceresi kapatıldı.",
+"auth/network-request-failed":"İnternet bağlantısını kontrol et.",
+"auth/invalid-phone-number":"Telefon numarası hatalı.",
+"auth/too-many-requests":"Çok fazla deneme yapıldı. Daha sonra tekrar dene.",
+"auth/captcha-check-failed":"Güvenlik doğrulaması başarısız.",
+"auth/invalid-app-credential":"Telefon doğrulama ayarlarını kontrol et.",
+"auth/quota-exceeded":"SMS kotası aşılmış olabilir.",
+"auth/billing-not-enabled":"SMS için Firebase faturalandırma ayarı gerekebilir."
+};
+return errors[code]||"Hata kodu: "+code;
 }
 
-function googleLogin(){
- alert('Google girişi için Firebase bağlantısı henüz tamamlanmadı.');
+function telefonDuzenle(value){
+let phone=value.replace(/[\s()-]/g,"");
+if(phone.startsWith("00"))phone="+"+phone.slice(2);
+if(phone.startsWith("0"))phone="+90"+phone.slice(1);
+if(phone.startsWith("5"))phone="+90"+phone;
+if(!/^\+[1-9]\d{7,14}$/.test(phone)){
+throw new Error("Numarayı +905XXXXXXXXX biçiminde yaz.");
+}
+return phone;
 }
 
-function phoneLogin(){
- let phone=document.getElementById('phone').value.trim();
- if(!phone){
-  alert('Lütfen telefon numaranı gir.');
-  return;
- }
- alert('SMS doğrulaması henüz Firebase bağlantısı bekliyor.');
+async function recaptchaKur(){
+if(recaptchaVerifier)return;
+recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{
+size:"normal",
+callback:()=>mesaj("Güvenlik doğrulaması tamamlandı."),
+"expired-callback":()=>mesaj("Güvenlik doğrulamasının süresi doldu. Tekrar dene.")
+});
+await recaptchaVerifier.render();
 }
 
-function changeName(){
- let name=prompt('Yeni kullanıcı adını yaz:');
- if(name && name.trim().length>=3){
-  document.getElementById('profileName').innerText=name.trim();
-  document.getElementById('username').innerText=name.trim();
- }
+window.googleGiris=async function(){
+const button=el("googleButton");
+button.disabled=true;
+mesaj("Google bağlantısı kuruluyor...");
+try{
+await signInWithPopup(auth,provider);
+}catch(error){
+mesaj("Google giriş hatası:\n"+hataAcikla(error.code)+"\n"+error.message);
+}finally{
+button.disabled=false;
 }
+};
 
-function logout(){
- document.getElementById('bottomMenu').classList.add('hidden');
- document.getElementById('login').classList.remove('hidden');
- ['home','profile','rewards'].forEach(id=>{
-  document.getElementById(id).classList.add('hidden');
- });
+window.smsGonder=async function(){
+const button=el("smsButton");
+button.disabled=true;
+try{
+const phone=telefonDuzenle(el("phone").value);
+el("phone").value=phone;
+mesaj("Güvenlik doğrulaması hazırlanıyor...");
+await recaptchaKur();
+mesaj("SMS gönderiliyor...");
+confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
+el("smsArea").classList.remove("hidden");
+mesaj("SMS kodu gönderildi. Telefonunu kontrol et.");
+}catch(error){
+mesaj("SMS gönderilemedi:\n"+(error.code?hataAcikla(error.code):error.message)+"\n"+(error.code||""));
+if(recaptchaVerifier){
+try{await recaptchaVerifier.clear();}catch(e){}
+recaptchaVerifier=null;
 }
+}finally{
+button.disabled=false;
+}
+};
 
-document.getElementById('date').innerText=
- new Date().toLocaleDateString('tr-TR');
+window.smsDogrula=async function(){
+const button=el("verifyButton");
+const code=el("smsCode").value.trim();
+if(!confirmationResult){
+mesaj("Önce SMS kodu gönder.");
+return;
+}
+if(!code){
+mesaj("SMS doğrulama kodunu yaz.");
+return;
+}
+button.disabled=true;
+mesaj("Kod kontrol ediliyor...");
+try{
+await confirmationResult.confirm(code);
+mesaj("Telefon doğrulandı.");
+}catch(error){
+mesaj("Kod doğrulanamadı:\n"+hataAcikla(error.code)+"\n"+error.message);
+}finally{
+button.disabled=false;
+}
+};
+
+window.logout=async function(){
+try{
+await signOut(auth);
+mesaj("Çıkış yapıldı.");
+}catch(error){
+alert("Çıkış hatası: "+error.message);
+}
+};
+
+window.showPage=function(page){
+["home","profile","rewards"].forEach(id=>{
+el(id).classList.add("hidden");
+});
+el(page).classList.remove("hidden");
+};
+
+onAuthStateChanged(auth,user=>{
+if(user){
+el("login").classList.add("hidden");
+el("bottomMenu").classList.remove("hidden");
+const name=user.displayName||"Oyuncu";
+el("welcome").textContent="Hoş Geldin, "+name+"!";
+el("profileName").textContent=name;
+el("username").textContent=name;
+el("userEmail").textContent=user.email||"-";
+el("userPhone").textContent=user.phoneNumber||"-";
+el("date").textContent=user.metadata.creationTime
+?new Date(user.metadata.creationTime).toLocaleDateString("tr-TR")
+:"-";
+showPage("home");
+}else{
+el("login").classList.remove("hidden");
+el("bottomMenu").classList.add("hidden");
+["home","profile","rewards"].forEach(id=>{
+el(id).classList.add("hidden");
+});
+}
+});
 </script>
 </body>
 </html>
