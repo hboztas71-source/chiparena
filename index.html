@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -7,281 +6,319 @@
 <title>ChipArena</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100b18;color:white;font-family:Arial,sans-serif}
-.container{max-width:480px;margin:auto;padding:18px 18px 100px}
-header{text-align:center;padding:22px}
-.crown{font-size:45px;color:#e8bd58}
-.logo{font-size:32px;color:#e8bd58;font-weight:bold}
-.subtitle{color:#b9a9d2;font-size:13px}
-.card{background:#21182f;border:1px solid #634580;border-radius:17px;padding:18px;margin:15px 0}
-h2,h3{color:#e8bd58}
-button{width:100%;padding:14px;border:0;border-radius:11px;margin:7px 0;font-size:15px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
-.gold{background:#e8bd58;color:#21152b}
-.google{background:white;color:#222}
-.purple{background:#39264f;color:white;border:1px solid #78539d}
-input{width:100%;padding:14px;border-radius:10px;background:#130f1c;border:1px solid #76539a;color:white;margin:8px 0;font-size:15px}
-.hidden{display:none!important}
-.balance{background:#30213e;border:1px solid #d9b052;border-radius:15px;padding:20px;text-align:center}
-.balance strong{font-size:32px;color:#f1c45d}
-.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.game{background:#30213e;border:1px solid #73538d;padding:23px 8px;text-align:center;border-radius:15px;font-weight:bold}
-.game span{display:block;font-size:32px;margin-bottom:10px}
-.profile-avatar{width:75px;height:75px;border-radius:50%;background:#39264f;border:2px solid #e8bd58;display:flex;align-items:center;justify-content:center;font-size:35px;margin:auto}
-.profile-name{text-align:center;color:#e8bd58;font-size:22px}
-.menu{position:fixed;bottom:0;left:0;right:0;background:#1c1428;border-top:1px solid #634580;display:flex;justify-content:space-around;padding:12px 3px}
-.menu button{background:transparent;color:white;font-size:12px;margin:0;padding:8px 3px}
-.small{text-align:center;color:#b9a9d2;font-size:11px}
-#recaptcha-container{margin:12px 0;min-height:1px}
-#loginMessage{white-space:pre-wrap;overflow-wrap:anywhere}
+body{margin:0;background:#0d1d16;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px;background:#14291f;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #b99a4b}
+.logo{font-size:23px;font-weight:bold;color:#e9c76a}
+.balance{background:#244532;padding:9px 12px;border-radius:12px;color:#f4d77d;font-size:13px}
+nav{display:flex;gap:8px;padding:12px;background:#14291f;position:sticky;top:0;z-index:5}
+nav button{flex:1;background:#244532;color:white;border:0;padding:12px 5px;border-radius:10px;font-weight:bold}
+nav button.active{background:#b99542;color:#142016}
+main{padding:15px;max-width:750px;margin:auto}
+h2{color:#e9c76a;font-size:20px}
+.hero{background:linear-gradient(140deg,#28543a,#14291f);border:1px solid #b99542;border-radius:18px;padding:22px;text-align:center;margin:15px 0}
+.hero .symbol{font-size:65px}
+.hero h1{color:#f5d77d;margin:8px}
+.hero p{color:#d7e4d9}
+.play{background:#d6b45d;color:#17251b;border:0;border-radius:12px;padding:13px 25px;font-weight:bold;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#1b3829;border:1px solid #345b41;border-radius:15px;padding:17px 10px;text-align:center;min-height:125px}
+.card .emoji{font-size:35px}
+.card h3{font-size:15px;margin:9px 0 5px}
+.card p{font-size:11px;color:#b9cbbb;margin:0}
+.card button{margin-top:10px;background:#b99542;color:#17251b;border:0;border-radius:8px;padding:8px 12px;font-weight:bold}
+.search{width:100%;padding:13px;border-radius:10px;border:1px solid #53745d;background:#1b3829;color:white;margin:10px 0}
+.filters{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px}
+.filters button{white-space:nowrap;border:1px solid #55735e;background:#1b3829;color:white;padding:9px 12px;border-radius:20px}
+.filters button.selected{background:#b99542;color:#17251b}
+#message{background:#263d2d;padding:12px;border-radius:10px;margin:12px 0;display:none;font-size:13px}
+#login{background:#1b3829;border:1px solid #b99542;border-radius:15px;padding:16px;margin-top:20px;text-align:center}
+#login button{background:#fff;color:#222;padding:12px 18px;border:0;border-radius:9px;font-weight:bold}
+#userArea{display:none;font-size:12px;color:#e8d18b}
+footer{text-align:center;color:#829688;font-size:11px;padding:25px}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<div class="container">
+
 <header>
-<div class="crown">♛</div>
-<div class="logo">ChipArena</div>
-<div class="subtitle">Eğlencenin Yeni Adresi</div>
+  <div class="logo">♛ ChipArena</div>
+  <div class="balance">💎 <span id="balance">500</span> Çip</div>
 </header>
 
-<section id="login" class="card">
-<h2 style="text-align:center">ChipArena'ya Hoş Geldin</h2>
-<button id="googleButton" class="google" onclick="googleGiris()">G Google ile Giriş Yap</button>
-<p class="small">veya telefon numaranla devam et</p>
-<input id="phone" type="tel" placeholder="+90 5XX XXX XX XX">
-<div id="recaptcha-container"></div>
-<button id="smsButton" class="gold" onclick="smsGonder()">SMS Kodu Gönder</button>
-<div id="smsArea" class="hidden">
-<input id="smsCode" type="text" inputmode="numeric" placeholder="SMS doğrulama kodu">
-<button id="verifyButton" class="purple" onclick="smsDogrula()">Kodu Doğrula ve Giriş Yap</button>
-</div>
-<p class="small" id="loginMessage">Google veya telefon numarasıyla giriş yap.</p>
-</section>
-
-<section id="home" class="hidden">
-<div class="card">
-<h2 id="welcome">Hoş Geldin!</h2>
-<p>ChipArena oyun dünyasına hoş geldin.</p>
-</div>
-<div class="balance">
-<p>TEST BAKİYESİ</p>
-<strong>500 ₺</strong>
-<p class="small">Gerçek para değildir.</p>
-</div>
-<h2>Oyunlar</h2>
-<div class="games">
-<div class="game"><span>🎰</span>Golden Spin</div>
-<div class="game"><span>🎟️</span>Kazı Kazan</div>
-<div class="game"><span>🃏</span>101 Okey</div>
-<div class="game" onclick="showPage('rewards')"><span>🎁</span>Ödüller</div>
-</div>
-</section>
-
-<section id="profile" class="hidden">
-<div class="card">
-<div class="profile-avatar">👤</div>
-<h2 class="profile-name" id="profileName">Oyuncu</h2>
-<div class="balance">
-<p>TEST BAKİYESİ</p>
-<strong>500 ₺</strong>
-</div>
-</div>
-<div class="card">
-<h3>Hesap Bilgileri</h3>
-<p>👤 Kullanıcı: <b id="username">Oyuncu</b></p>
-<p>📧 E-posta: <span id="userEmail">-</span></p>
-<p>📱 Telefon: <span id="userPhone">-</span></p>
-<p>📅 Üyelik: <span id="date">-</span></p>
-<button class="gold" onclick="logout()">Çıkış Yap</button>
-</div>
-</section>
-
-<section id="rewards" class="hidden">
-<div class="card">
-<h2>Ödüller</h2>
-<p>ChipArena ödül bölümü hazırlanıyor.</p>
-</div>
-</section>
-</div>
-
-<nav class="menu hidden" id="bottomMenu">
-<button onclick="showPage('home')">🏠<br>Ana Sayfa</button>
-<button onclick="showPage('rewards')">🎁<br>Ödüller</button>
-<button onclick="showPage('profile')">👤<br>Profilim</button>
+<nav>
+  <button id="homeTab" class="active" onclick="showPage('home')">Ana Sayfa</button>
+  <button id="gamesTab" onclick="showPage('games')">Tüm Oyunlar</button>
+  <button onclick="showMessage('Ödüller bölümü sonraki aşamada eklenecek.')">Ödüller</button>
+  <button onclick="showMessage('Profil bölümü sonraki aşamada eklenecek.')">Profil</button>
 </nav>
 
-<script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+<main>
+<div id="message"></div>
 
+<section id="homePage">
+  <h2>Okey Oyunları</h2>
+
+  <div class="hero">
+    <div class="symbol">🀄</div>
+    <h1>Klasik Okey</h1>
+    <p>4 kişilik Okey masasına katıl.</p>
+    <button class="play" onclick="openGame('Klasik Okey')">OYNA</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">🎴</div>
+      <h3>101 Okey</h3>
+      <p>101 Okey masası</p>
+      <button onclick="openGame('101 Okey')">OYNA</button>
+    </div>
+    <div class="card">
+      <div class="emoji">🀄</div>
+      <h3>Klasik Okey</h3>
+      <p>4 kişilik masa</p>
+      <button onclick="openGame('Klasik Okey')">OYNA</button>
+    </div>
+  </div>
+
+  <div id="login">
+    <h3>ChipArena hesabın</h3>
+    <p>Oyun hesabına Google ile giriş yap.</p>
+    <button onclick="googleLogin()">Google ile Giriş Yap</button>
+    <div id="userArea">
+      <p id="userName"></p>
+      <button onclick="logout()">Çıkış Yap</button>
+    </div>
+  </div>
+</section>
+
+<section id="gamesPage" class="hidden">
+  <h2>🎮 Tüm Oyunlar</h2>
+  <p style="color:#b9cbbb;font-size:13px">Oyununu seç. Yeni oyunlar düzenli olarak eklenecek.</p>
+  <input id="search" class="search" placeholder="Oyun ara..." oninput="renderGames()">
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="gameGrid"></div>
+</section>
+</main>
+
+<footer>ChipArena © 2026 · Oyun platformu</footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
-getAuth,
-GoogleAuthProvider,
-signInWithPopup,
-signOut,
-onAuthStateChanged,
-RecaptchaVerifier,
-signInWithPhoneNumber
+ getAuth,GoogleAuthProvider,signInWithPopup,
+ signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-const firebaseConfig={
-apiKey:"AIzaSyCLDIZxMdnZhfNshVYSGgK788qDCVlNrSI",
-authDomain:"chiparena-d102d.firebaseapp.com",
-projectId:"chiparena-d102d",
-storageBucket:"chiparena-d102d.firebasestorage.app",
-messagingSenderId:"893442023513",
-appId:"1:893442023513:web:1c89c0b59490c83a6c9148",
-measurementId:"G-RRYDWJHQFG"
+const firebaseConfig = {
+ apiKey:"AIzaSyCLDIZxMdnZhfNshVYSGgK788qDCVlNrSI",
+ authDomain:"chiparena-d102d.firebaseapp.com",
+ projectId:"chiparena-d102d",
+ storageBucket:"chiparena-d102d.firebasestorage.app",
+ messagingSenderId:"893442023513",
+ appId:"1:893442023513:web:1c89c0b59490c83a6c9148",
+ measurementId:"G-RRYDWJHQFG"
 };
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const provider=new GoogleAuthProvider();
 
-let confirmationResult=null;
-let recaptchaVerifier=null;
-
-const el=id=>document.getElementById(id);
-
-function mesaj(text){
-el("loginMessage").textContent=text;
-}
-
-function hataAcikla(code){
-const errors={
-"auth/unauthorized-domain":"Site Firebase yetkili alan adlarında bulunmuyor.",
-"auth/operation-not-allowed":"Firebase giriş ayarlarında bu yöntem etkin değil.",
-"auth/popup-blocked":"Tarayıcı açılır pencereyi engelledi.",
-"auth/popup-closed-by-user":"Google giriş penceresi kapatıldı.",
-"auth/network-request-failed":"İnternet bağlantısını kontrol et.",
-"auth/invalid-phone-number":"Telefon numarası hatalı.",
-"auth/too-many-requests":"Çok fazla deneme yapıldı. Daha sonra tekrar dene.",
-"auth/captcha-check-failed":"Güvenlik doğrulaması başarısız.",
-"auth/invalid-app-credential":"Telefon doğrulama ayarlarını kontrol et.",
-"auth/quota-exceeded":"SMS kotası aşılmış olabilir.",
-"auth/billing-not-enabled":"SMS için Firebase faturalandırma ayarı gerekebilir."
-};
-return errors[code]||"Hata kodu: "+code;
-}
-
-function telefonDuzenle(value){
-let phone=value.replace(/[\s()-]/g,"");
-if(phone.startsWith("00"))phone="+"+phone.slice(2);
-if(phone.startsWith("0"))phone="+90"+phone.slice(1);
-if(phone.startsWith("5"))phone="+90"+phone;
-if(!/^\+[1-9]\d{7,14}$/.test(phone)){
-throw new Error("Numarayı +905XXXXXXXXX biçiminde yaz.");
-}
-return phone;
-}
-
-async function recaptchaKur(){
-if(recaptchaVerifier)return;
-recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{
-size:"normal",
-callback:()=>mesaj("Güvenlik doğrulaması tamamlandı."),
-"expired-callback":()=>mesaj("Güvenlik doğrulamasının süresi doldu. Tekrar dene.")
-});
-await recaptchaVerifier.render();
-}
-
-window.googleGiris=async function(){
-const button=el("googleButton");
-button.disabled=true;
-mesaj("Google bağlantısı kuruluyor...");
-try{
-await signInWithPopup(auth,provider);
-}catch(error){
-mesaj("Google giriş hatası:\n"+hataAcikla(error.code)+"\n"+error.message);
-}finally{
-button.disabled=false;
-}
+window.googleLogin=async()=>{
+ try{
+  await signInWithPopup(auth,provider);
+  showMessage("Google girişi başarılı!");
+ }catch(error){
+  showMessage("Giriş hatası: "+error.code);
+ }
 };
 
-window.smsGonder=async function(){
-const button=el("smsButton");
-button.disabled=true;
-try{
-const phone=telefonDuzenle(el("phone").value);
-el("phone").value=phone;
-mesaj("Güvenlik doğrulaması hazırlanıyor...");
-await recaptchaKur();
-mesaj("SMS gönderiliyor...");
-confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
-el("smsArea").classList.remove("hidden");
-mesaj("SMS kodu gönderildi. Telefonunu kontrol et.");
-}catch(error){
-mesaj("SMS gönderilemedi:\n"+(error.code?hataAcikla(error.code):error.message)+"\n"+(error.code||""));
-if(recaptchaVerifier){
-try{await recaptchaVerifier.clear();}catch(e){}
-recaptchaVerifier=null;
-}
-}finally{
-button.disabled=false;
-}
-};
-
-window.smsDogrula=async function(){
-const button=el("verifyButton");
-const code=el("smsCode").value.trim();
-if(!confirmationResult){
-mesaj("Önce SMS kodu gönder.");
-return;
-}
-if(!code){
-mesaj("SMS doğrulama kodunu yaz.");
-return;
-}
-button.disabled=true;
-mesaj("Kod kontrol ediliyor...");
-try{
-await confirmationResult.confirm(code);
-mesaj("Telefon doğrulandı.");
-}catch(error){
-mesaj("Kod doğrulanamadı:\n"+hataAcikla(error.code)+"\n"+error.message);
-}finally{
-button.disabled=false;
-}
-};
-
-window.logout=async function(){
-try{
-await signOut(auth);
-mesaj("Çıkış yapıldı.");
-}catch(error){
-alert("Çıkış hatası: "+error.message);
-}
-};
-
-window.showPage=function(page){
-["home","profile","rewards"].forEach(id=>{
-el(id).classList.add("hidden");
-});
-el(page).classList.remove("hidden");
+window.logout=async()=>{
+ try{
+  await signOut(auth);
+  showMessage("Çıkış yapıldı.");
+ }catch(error){
+  showMessage("Çıkış hatası: "+error.code);
+ }
 };
 
 onAuthStateChanged(auth,user=>{
-if(user){
-el("login").classList.add("hidden");
-el("bottomMenu").classList.remove("hidden");
-const name=user.displayName||"Oyuncu";
-el("welcome").textContent="Hoş Geldin, "+name+"!";
-el("profileName").textContent=name;
-el("username").textContent=name;
-el("userEmail").textContent=user.email||"-";
-el("userPhone").textContent=user.phoneNumber||"-";
-el("date").textContent=user.metadata.creationTime
-?new Date(user.metadata.creationTime).toLocaleDateString("tr-TR")
-:"-";
-showPage("home");
-}else{
-el("login").classList.remove("hidden");
-el("bottomMenu").classList.add("hidden");
-["home","profile","rewards"].forEach(id=>{
-el(id).classList.add("hidden");
+ const area=document.getElementById("userArea");
+ if(user){
+  area.style.display="block";
+  document.getElementById("userName").textContent=
+   "Giriş yapan: "+(user.displayName||user.email||"Oyuncu");
+ }else{
+  area.style.display="none";
+ }
 });
+
+const games=[
+["Bonanza","Şans Oyunları","🍀"],
+["Balıkçı","Balık Oyunları","🐟"],
+["Dede","Mini Oyunlar","👴"],
+["Çark","Şans Oyunları","🎡"],
+["Kazı Kazan","Şans Oyunları","🎟️"],
+["Meyve Eşleştirme","Mini Oyunlar","🍒"],
+["Renk Avı","Mini Oyunlar","🌈"],
+["Hızlı Matematik","Bulmaca","🔢"],
+["Kelime Bul","Bulmaca","🔤"],
+["Hafıza Kartları","Bulmaca","🃏"],
+["Balon Patlat","Mini Oyunlar","🎈"],
+["Uzay Macerası","Arcade","🚀"],
+["Araba Yarışı","Yarış","🏎️"],
+["Motosiklet Yarışı","Yarış","🏍️"],
+["Basket Atışı","Spor","🏀"],
+["Penaltı","Spor","⚽"],
+["Masa Tenisi","Spor","🏓"],
+["Bowling","Spor","🎳"],
+["Satranç","Masa Oyunları","♟️"],
+["Dama","Masa Oyunları","⚫"],
+["Tavla","Masa Oyunları","🎲"],
+["Domino","Masa Oyunları","🁣"],
+["Kart Eşleştirme","Kart Oyunları","🂠"],
+["Solitaire","Kart Oyunları","🃏"],
+["Renkli Bloklar","Bulmaca","🟦"],
+["Blok Kırma","Arcade","🧱"],
+["Yılan","Arcade","🐍"],
+["Labirent","Bulmaca","🌀"],
+["Zıpla","Arcade","🐸"],
+["Uçan Kuş","Arcade","🐦"],
+["Kule Yap","Mini Oyunlar","🏗️"],
+["Balon Yarışı","Mini Oyunlar","🎈"],
+["Hazine Avı","Macera","💎"],
+["Defineci","Macera","🗺️"],
+["Orman Kaşifi","Macera","🌳"],
+["Deniz Macerası","Macera","🌊"],
+["Korsan Adası","Macera","🏴‍☠️"],
+["Uzay Savaşı","Arcade","👾"],
+["Robot Savaşı","Arcade","🤖"],
+["Zombi Kaçışı","Macera","🧟"],
+["Kedi Bakımı","Mini Oyunlar","🐱"],
+["Köpek Bakımı","Mini Oyunlar","🐶"],
+["Çiftlik","Mini Oyunlar","🚜"],
+["Balık Besle","Mini Oyunlar","🐠"],
+["Pasta Yap","Mini Oyunlar","🎂"],
+["Pizza Ustası","Mini Oyunlar","🍕"],
+["Burger Ustası","Mini Oyunlar","🍔"],
+["Meyve Kes","Arcade","🍉"],
+["Sayı Avı","Bulmaca","🔢"],
+["Sudoku","Bulmaca","🔲"],
+["Jigsaw","Bulmaca","🧩"],
+["Üç Taş","Masa Oyunları","⭕"],
+["Dört Taş","Masa Oyunları","🔴"],
+["Kelime Yarışı","Bulmaca","📚"],
+["Hızlı Tıklama","Arcade","👆"],
+["Hedef Vurma","Arcade","🎯"],
+["Okçuluk","Spor","🏹"],
+["Golf","Spor","⛳"],
+["Kayak","Spor","🎿"],
+["Bisiklet","Yarış","🚴"],
+["Ralli","Yarış","🏁"],
+["Tekne Yarışı","Yarış","🚤"],
+["Uçak Simülatörü","Simülasyon","✈️"],
+["Tren Yolu","Bulmaca","🚂"],
+["Şehir Kur","Simülasyon","🏙️"],
+["Ev Tasarla","Simülasyon","🏡"],
+["Bahçe Yap","Simülasyon","🌻"],
+["Moda Tasarla","Mini Oyunlar","👗"],
+["Kuaför","Mini Oyunlar","💇"],
+["Makyaj","Mini Oyunlar","💄"],
+["Davul Çal","Müzik","🥁"],
+["Piyano","Müzik","🎹"],
+["Ritim Oyunu","Müzik","🎵"],
+["Harf Avı","Bulmaca","🔠"],
+["Farkı Bul","Bulmaca","🔍"],
+["Doğru Yanlış","Bilgi","❓"],
+["Genel Kültür","Bilgi","🧠"],
+["Coğrafya Testi","Bilgi","🌍"],
+["Tarih Testi","Bilgi","📜"],
+["Bilim Testi","Bilgi","🔬"],
+["Hızlı Hafıza","Bulmaca","🧠"],
+["Renk Sıralama","Bulmaca","🎨"],
+["Su Sıralama","Bulmaca","💧"],
+["Vida Bulmacası","Bulmaca","🔩"],
+["Tahta Blok","Bulmaca","🪵"],
+["Kutu İtme","Bulmaca","📦"],
+["Mini Golf","Spor","⛳"],
+["Futbol Penaltı","Spor","🥅"],
+["Serbest Atış","Spor","🏀"],
+["Voleybol","Spor","🏐"],
+["Hentbol","Spor","🤾"],
+["Buz Hokeyi","Spor","🏒"],
+["Dart","Spor","🎯"],
+["Balık Yakala","Balık Oyunları","🎣"],
+["Derin Deniz","Balık Oyunları","🐬"],
+["Mercan Avı","Balık Oyunları","🪸"],
+["Deniz Altı","Balık Oyunları","🦑"],
+["Kristal Eşleştir","Bulmaca","💠"],
+["Mücevher Avı","Bulmaca","💎"],
+["Altın Madeni","Macera","⛏️"],
+["Hızlı Refleks","Arcade","⚡"],
+["Zeka Küpü","Bulmaca","🧊"]
+];
+
+let activeCategory="Tümü";
+
+const categories=["Tümü",...new Set(games.map(g=>g[1]))];
+
+function renderFilters(){
+ const box=document.getElementById("filters");
+ box.innerHTML="";
+ categories.forEach(cat=>{
+  const b=document.createElement("button");
+  b.textContent=cat;
+  if(cat===activeCategory)b.classList.add("selected");
+  b.onclick=()=>{activeCategory=cat;renderFilters();renderGames()};
+  box.appendChild(b);
+ });
 }
-});
+
+window.renderGames=()=>{
+ const search=document.getElementById("search").value.toLocaleLowerCase("tr");
+ const grid=document.getElementById("gameGrid");
+ grid.innerHTML="";
+ games.filter(g=>
+  (activeCategory==="Tümü"||g[1]===activeCategory)&&
+  g[0].toLocaleLowerCase("tr").includes(search)
+ ).forEach(g=>{
+  const card=document.createElement("div");
+  card.className="card";
+  const emoji=document.createElement("div");
+  emoji.className="emoji";
+  emoji.textContent=g[2];
+  const title=document.createElement("h3");
+  title.textContent=g[0];
+  const desc=document.createElement("p");
+  desc.textContent=g[1];
+  const btn=document.createElement("button");
+  btn.textContent="OYUNU AÇ";
+  btn.onclick=()=>openGame(g[0]);
+  card.append(emoji,title,desc,btn);
+  grid.appendChild(card);
+ });
+};
+
+window.showPage=(page)=>{
+ document.getElementById("homePage").classList.toggle("hidden",page!=="home");
+ document.getElementById("gamesPage").classList.toggle("hidden",page!=="games");
+ document.getElementById("homeTab").classList.toggle("active",page==="home");
+ document.getElementById("gamesTab").classList.toggle("active",page==="games");
+ document.getElementById("message").style.display="none";
+};
+
+window.showMessage=(msg)=>{
+ const box=document.getElementById("message");
+ box.textContent=msg;
+ box.style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.openGame=(name)=>{
+ showMessage(name+" seçildi. Bu oyunun oynanabilir sürümünü sonraki aşamada geliştireceğiz.");
+};
+
+renderFilters();
+renderGames();
 </script>
 </body>
 </html>
